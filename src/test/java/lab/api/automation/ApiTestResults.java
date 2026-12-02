@@ -1,0 +1,44 @@
+
+package lab.api.automation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ApiTestResults {
+
+    public static int[] getStatusCodes() {
+        return new int[] {200, 201, 400, 401, 404, 500};
+    }
+
+    public static int countErrors(int[] statusCodes) {
+        int errorCount = 0;
+        for (int status : statusCodes) {
+            if (status >= 400) {
+                errorCount++;
+            }
+        }
+
+        return errorCount;
+    }
+
+    public static int findFirstError(int[] statusCodes) {
+        for (int status : statusCodes) {
+            if (status>=400) {
+                return status;
+            }
+        }
+        return -1;
+    }
+
+    public static List<Integer> findAllErrors(int [] statusCodes) {
+
+        List<Integer> errors = new ArrayList<>();
+        for (int status : statusCodes) {
+            if (status>=400) {
+                errors.add(status);
+            }
+        }
+        return errors;
+    }
+
+}
