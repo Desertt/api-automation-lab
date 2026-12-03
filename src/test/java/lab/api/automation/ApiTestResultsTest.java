@@ -108,4 +108,23 @@ public class ApiTestResultsTest {
     assertEquals(-1, actual);
 }
 
+    @Test
+    void shouldCountOnlyServerErrors(){
+
+        int[] codes = {200, 400, 500, 503, 404, 599, 600};
+
+        int actual = ApiTestResults.countServerErrors(codes);
+
+        assertEquals(3, actual);
+    }
+
+    @Test
+    void shouldReturnZeroWhenNoServerErrorsExist() {
+    int[] codes = {200, 400, 404, 499, 600};
+
+    int actual = ApiTestResults.countServerErrors(codes);
+
+    assertEquals(0, actual);
+
+}
 }

@@ -54,4 +54,15 @@ public class ApiTestResults {
         return highestError;
     }
 
+    public static int countServerErrors(int[] statusCodes){
+
+        int count = 0;
+        for (int status : statusCodes) {
+            if(status>=500 && status<=599){
+                count++;
+            }
+        }
+        return count;
+    }
+
 }
