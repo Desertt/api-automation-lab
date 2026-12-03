@@ -41,4 +41,17 @@ public class ApiTestResults {
         return errors;
     }
 
+    public static int findHighestError(int[] statusCodes) {
+        int highestError = -1;
+        for (int status : statusCodes) {
+            if (status >=400 && status > highestError){
+                highestError = status;
+            }
+
+
+        }
+
+        return highestError;
+    }
+
 }

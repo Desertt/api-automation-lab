@@ -77,6 +77,35 @@ public class ApiTestResultsTest {
     assertEquals(expected, actual);
 }
 
+    @Test
+    void shouldReturnHighestErrorStatusCode() {
 
+    int[] statusCodes = {200, 404, 201, 503, 500};
+
+    int actual = ApiTestResults.findHighestError(statusCodes);
+
+    assertEquals(503, actual);
+}
+
+    @Test
+    void shouldReturnMinusOneWhenNoErrorsExistForHighestError() {
+
+    int[] statusCodes = {200, 201, 204};
+
+    int actual = ApiTestResults.findHighestError(statusCodes);
+
+    assertEquals(-1, actual);
+
+
+}
+
+     @Test
+    void shouldReturnMinusOneForEmptyArray() {
+    int[] codes = {};
+
+    int actual = ApiTestResults.findHighestError(codes);
+
+    assertEquals(-1, actual);
+}
 
 }
